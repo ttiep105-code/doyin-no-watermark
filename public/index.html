@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Douyin Downloader - Tải Video Douyin Không Logo Miễn Phí</title>
+  <meta name="description" content="Trình tải video Douyin không logo, không watermark miễn phí chất lượng cao. Hỗ trợ tải video, âm nhạc và ảnh album Douyin nhanh chóng trên máy tính và điện thoại.">
+  <meta name="keywords" content="tải video douyin, download douyin video, douyin không logo, tải douyin không watermark, tải nhạc douyin">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="https://lf1-cdn-tos.bytescm.com/obj/static/douyin/logo.png">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- Background Glowing Orbs -->
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <!-- Header Section -->
+  <header>
+    <div class="container navbar">
+      <div class="logo">
+        <i class="fab fa-tiktok brand-icon"></i>
+        <span>Douyin<span>Saver</span></span>
+      </div>
+      <div class="nav-links">
+        <a href="#features">Tính năng</a>
+        <a href="#guide">Hướng dẫn</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-container">
+      <h1 class="hero-title animate-fade-in">Tải Video Douyin <span>Không Logo</span></h1>
+      <p class="hero-subtitle animate-fade-in-delayed">Tải xuống video, âm nhạc và hình ảnh chất lượng cao từ Douyin nhanh chóng trên máy tính và điện thoại của bạn.</p>
+
+      <!-- Downloader Form Container -->
+      <div class="downloader-card animate-slide-up">
+        <form id="download-form" class="input-group">
+          <div class="input-wrapper">
+            <i class="fas fa-link input-icon"></i>
+            <input 
+              type="text" 
+              id="video-url" 
+              placeholder="Dán liên kết hoặc đoạn chia sẻ Douyin vào đây..." 
+              required
+              autocomplete="off"
+            >
+            <button type="button" id="clear-btn" class="clear-button" style="display: none;">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <button type="submit" class="btn-submit">
+            <span class="btn-text">Phân tích</span>
+            <i class="fas fa-arrow-right btn-icon"></i>
+          </button>
+        </form>
+
+        <!-- Loading State -->
+        <div id="loading-container" class="loading-wrapper" style="display: none;">
+          <div class="spinner"></div>
+          <p>Đang phân tích liên kết video, vui lòng chờ trong giây lát...</p>
+        </div>
+
+        <!-- Error State -->
+        <div id="error-container" class="error-wrapper" style="display: none;">
+          <i class="fas fa-exclamation-circle error-icon"></i>
+          <p id="error-message">Đã xảy ra lỗi. Vui lòng kiểm tra lại đường dẫn.</p>
+        </div>
+      </div>
+
+      <!-- Result Card (Hidden by Default) -->
+      <div id="result-container" class="result-card" style="display: none;">
+        <div class="result-grid">
+          
+          <!-- Media Preview (Left side) -->
+          <div class="media-preview">
+            <div class="preview-wrapper">
+              <video id="video-preview" controls poster="" style="display: none;"></video>
+              <img id="image-preview" src="" alt="Thumbnail Video" class="video-cover">
+              
+              <!-- Album Photos Viewer (Optional) -->
+              <div id="album-container" class="album-grid" style="display: none;"></div>
+            </div>
+          </div>
+
+          <!-- Video Details & Download Buttons (Right side) -->
+          <div class="media-details">
+            <div class="author-info">
+              <img id="author-avatar" src="" alt="Avatar Author" class="author-avatar">
+              <div>
+                <h4 id="author-name" class="author-name">Tên Tác Giả</h4>
+                <p class="platform-badge"><i class="fab fa-tiktok"></i> Douyin Creator</p>
+              </div>
+            </div>
+            
+            <p id="video-title" class="video-title">Mô tả video sẽ hiển thị ở đây...</p>
+            
+            <div class="download-actions">
+              <!-- Video Download Button -->
+              <a href="#" id="download-video-btn" class="btn btn-primary" target="_blank">
+                <i class="fas fa-video"></i> Tải Video Không Logo
+              </a>
+              
+              <!-- Audio Download Button -->
+              <a href="#" id="download-audio-btn" class="btn btn-secondary" target="_blank">
+                <i class="fas fa-music"></i> Tải Nhạc Nền (MP3)
+              </a>
+
+              <!-- Back / Reset Button -->
+              <button id="reset-btn" class="btn btn-reset">
+                <i class="fas fa-redo"></i> Tải Video Khác
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="features-section">
+    <div class="container">
+      <h2 class="section-title">Tại sao chọn DouyinSaver?</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+          <h3>Không Cần Đăng Nhập</h3>
+          <p>Sử dụng trực tiếp dịch vụ tải video mà không cần đăng ký tài khoản hay chia sẻ thông tin cá nhân của bạn.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+          <h3>Tải Xuống Tốc Độ Cao</h3>
+          <p>Hệ thống phân tích liên kết nhanh chóng và cung cấp tốc độ download không giới hạn băng thông.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-tint-slash"></i></div>
+          <h3>Không Có Watermark</h3>
+          <p>Tất cả các video tải về đều được loại bỏ logo Douyin và ID người dùng một cách sạch sẽ hoàn toàn.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+          <h3>Tương Thích Mọi Thiết Bị</h3>
+          <p>Hoạt động mượt mà trên trình duyệt của máy tính (Windows, macOS) và điện thoại di động (iOS, Android).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guide Section -->
+  <section id="guide" class="guide-section">
+    <div class="container">
+      <h2 class="section-title">Cách Tải Video Douyin Không Logo</h2>
+      <div class="guide-tabs">
+        <div class="tab-buttons">
+          <button class="tab-btn active" data-target="phone-guide">
+            <i class="fas fa-mobile-alt"></i> Trên Điện Thoại (iOS/Android)
+          </button>
+          <button class="tab-btn" data-target="pc-guide">
+            <i class="fas fa-desktop"></i> Trên Máy Tính (PC/Mac)
+          </button>
+        </div>
+        
+        <div class="tab-content active" id="phone-guide">
+          <div class="steps-list">
+            <div class="step-item">
+              <span class="step-num">1</span>
+              <div>
+                <h4>Mở Ứng Dụng Douyin</h4>
+                <p>Mở app Douyin trên điện thoại của bạn, chọn video mà bạn muốn tải xuống.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">2</span>
+              <div>
+                <h4>Sao Chép Liên Kết</h4>
+                <p>Nhấp vào nút **Chia sẻ** (biểu tượng mũi tên hoặc Zalo/WeChat) và chọn **Sao chép liên kết** (Copy Link).</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">3</span>
+              <div>
+                <h4>Dán và Tải Video</h4>
+                <p>Truy cập vào trang web này, dán liên kết vào ô nhập liệu ở đầu trang và nhấn nút **Phân tích**, sau đó chọn **Tải Video Không Logo**.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="pc-guide">
+          <div class="steps-list">
+            <div class="step-item">
+              <span class="step-num">1</span>
+              <div>
+                <h4>Truy Cập Trang Web Douyin</h4>
+                <p>Mở trình duyệt web trên máy tính của bạn và truy cập vào [douyin.com](https://www.douyin.com/).</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">2</span>
+              <div>
+                <h4>Sao Chép URL Video</h4>
+                <p>Tìm video cần tải và sao chép đường dẫn trên thanh địa chỉ của trình duyệt.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">3</span>
+              <div>
+                <h4>Phân Tích và Download</h4>
+                <p>Quay lại website DouyinSaver, dán đường dẫn và bấm **Phân tích**. Nhấn nút **Tải Video** để lưu trực tiếp về thư mục Downloads của bạn.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="faq-section">
+    <div class="container">
+      <h2 class="section-title">Câu Hỏi Thường Gặp (FAQs)</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3>Tải video Douyin tại đây có mất phí không?</h3>
+            <i class="fas fa-chevron-down faq-toggle"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Hoàn toàn miễn phí! DouyinSaver cam kết cung cấp dịch vụ tải video Douyin không giới hạn số lượng và hoàn toàn không thu phí người dùng.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3>Video tải về được lưu trữ ở đâu trên thiết bị?</h3>
+            <i class="fas fa-chevron-down faq-toggle"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Thông thường, các tệp tải xuống được lưu trong thư mục "Downloads" mặc định của trình duyệt hoặc ứng dụng Quản lý tệp trên thiết bị của bạn.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3>Làm sao tải video Douyin trên điện thoại iPhone (iOS)?</h3>
+            <i class="fas fa-chevron-down faq-toggle"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Trên iOS (iPhone/iPad), bạn nên sử dụng trình duyệt **Safari** để truy cập website này. Khi bấm vào nút tải xuống, Safari sẽ hiển thị hộp thoại xác nhận tải về, video sẽ được lưu trực tiếp vào ứng dụng "Tệp" (Files) của máy.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3>Website có lưu giữ bản sao video nào không?</h3>
+            <i class="fas fa-chevron-down faq-toggle"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Không. Chúng tôi không lưu trữ bất kỳ video nào của người dùng. Tất cả các video đều được phân tích trực tiếp từ máy chủ CDN của Douyin và chuyển tiếp thẳng đến thiết bị của bạn.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 DouyinSaver. All rights reserved. Phát triển vì cộng đồng.</p>
+      <p class="disclaimer">Tuyên bố miễn trừ: Website này không trực thuộc ByteDance hoặc Douyin. Chúng tôi chỉ hỗ trợ tải nội dung công khai nhằm mục đích học tập cá nhân.</p>
+    </div>
+  </footer>
+
+  <!-- App Logic script -->
+  <script src="/app.js"></script>
+</body>
+</html>
