@@ -109,7 +109,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Fill details
       authorName.textContent = data.author.name;
-      authorAvatar.src = data.author.avatar || 'https://lf1-cdn-tos.bytescm.com/obj/static/douyin/logo.png';
+      
+      // Proxy avatar image to bypass Douyin CDN anti-hotlinking
+      if (data.author.avatar) {
+        authorAvatar.src = `/api/proxy-image?url=${encodeURIComponent(data.author.avatar)}`;
+      } else {
+        authorAvatar.src = 'https://lf1-cdn-tos.bytescm.com/obj/static/douyin/logo.png';
+      }
+      
+      authorAvatar.onerror = () => {
+        authorAvatar.src = 'https://lf1-cdn-tos.bytescm.com/obj/static/douyin/logo.png';
+      };
+
       videoTitle.textContent = data.title || 'Video từ Douyin';
 
       // Setup Video Preview / Image / Album Preview
@@ -122,23 +133,27 @@ document.addEventListener('DOMContentLoaded', () => {
         
         data.images.forEach(imgUrl => {
           const img = document.createElement('img');
-          img.src = imgUrl;
+          const proxiedImg = `/api/proxy-image?url=${encodeURIComponent(imgUrl)}`;
+          img.src = proxiedImg;
           img.alt = 'Photo from album';
           img.className = 'album-photo';
-          // Open image in a new tab when clicked
-          img.addEventListener('click', () => window.open(imgUrl, '_blank'));
+          img.addEventListener('click', () => window.open(proxiedImg, '_blank'));
           albumContainer.appendChild(img);
         });
 
-        // For albums, hide the video download button or adjust it
         downloadVideoBtn.style.display = 'none';
       } else {
-        // Show Video or Thumbnail cover
         albumContainer.style.display = 'none';
         
         if (data.videoUrl) {
-          videoPreview.src = data.videoUrl;
-          videoPreview.poster = data.cover;
+          // Proxy video stream so browser <video> player can play Douyin CDN content cleanly
+          const proxiedVideo = `/api/proxy-video?url=${encodeURIComponent(data.videoUrl)}`;
+          videoPreview.src = proxiedVideo;
+          
+          if (data.cover) {
+            videoPreview.poster = `/api/proxy-image?url=${encodeURIComponent(data.cover)}`;
+          }
+          
           videoPreview.style.display = 'block';
           imagePreview.style.display = 'none';
           
@@ -147,10 +162,11 @@ document.addEventListener('DOMContentLoaded', () => {
           downloadVideoBtn.href = `/api/download-file?url=${encodeURIComponent(data.videoUrl)}&name=${encodeURIComponent(downloadName)}&type=video`;
           downloadVideoBtn.style.display = 'flex';
         } else {
-          // Fallback to cover if no video Url
           videoPreview.style.display = 'none';
-          imagePreview.src = data.cover;
-          imagePreview.style.display = 'block';
+          if (data.cover) {
+            imagePreview.src = `/api/proxy-image?url=${encodeURIComponent(data.cover)}`;
+            imagePreview.style.display = 'block';
+          }
           downloadVideoBtn.style.display = 'none';
         }
       }
@@ -185,11 +201,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   tabButtons.forEach(btn => {
     btn.addEventListener('click', () => {
-      // Deactivate all
       tabButtons.forEach(b => b.classList.remove('active'));
       tabContents.forEach(c => c.classList.remove('active'));
 
-      // Activate clicked
       btn.classList.add('active');
       const targetId = btn.getAttribute('data-target');
       const targetContent = document.getElementById(targetId);
@@ -205,13 +219,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const faqItem = q.parentElement;
       const isActive = faqItem.classList.contains('active');
 
-      // Close all FAQs first
       document.querySelectorAll('.faq-item').forEach(item => {
         item.classList.remove('active');
         item.querySelector('.faq-answer').style.maxHeight = null;
       });
 
-      // If it wasn't active, open it
       if (!isActive) {
         faqItem.classList.add('active');
         const answer = faqItem.querySelector('.faq-answer');
