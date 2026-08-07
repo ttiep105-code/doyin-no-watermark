@@ -34,11 +34,14 @@
         <i class="fab fa-tiktok brand-icon"></i>
         <span>Douyin<span>Saver</span></span>
       </div>
-      <div class="nav-links">
+      <div class="nav-links" id="nav-links">
         <a href="#features">Tính năng</a>
         <a href="#guide">Hướng dẫn</a>
         <a href="#faq">FAQ</a>
       </div>
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu navigation">
+        <i class="fas fa-bars"></i>
+      </button>
     </div>
   </header>
 
@@ -56,7 +59,7 @@
             <input 
               type="text" 
               id="video-url" 
-              placeholder="Dán liên kết hoặc đoạn chia sẻ Douyin vào đây..." 
+              placeholder="Dán liên kết hoặc đoạn chia sẻ Douyin..." 
               required
               autocomplete="off"
             >
@@ -169,10 +172,10 @@
       <div class="guide-tabs">
         <div class="tab-buttons">
           <button class="tab-btn active" data-target="phone-guide">
-            <i class="fas fa-mobile-alt"></i> Trên Điện Thoại (iOS/Android)
+            <i class="fas fa-mobile-alt"></i> <span>Điện Thoại</span>
           </button>
           <button class="tab-btn" data-target="pc-guide">
-            <i class="fas fa-desktop"></i> Trên Máy Tính (PC/Mac)
+            <i class="fas fa-desktop"></i> <span>Máy Tính</span>
           </button>
         </div>
         
@@ -189,14 +192,14 @@
               <span class="step-num">2</span>
               <div>
                 <h4>Sao Chép Liên Kết</h4>
-                <p>Nhấp vào nút **Chia sẻ** (biểu tượng mũi tên hoặc Zalo/WeChat) và chọn **Sao chép liên kết** (Copy Link).</p>
+                <p>Nhấp vào nút <strong>Chia sẻ</strong> (biểu tượng mũi tên) và chọn <strong>Sao chép liên kết</strong>.</p>
               </div>
             </div>
             <div class="step-item">
               <span class="step-num">3</span>
               <div>
                 <h4>Dán và Tải Video</h4>
-                <p>Truy cập vào trang web này, dán liên kết vào ô nhập liệu ở đầu trang và nhấn nút **Phân tích**, sau đó chọn **Tải Video Không Logo**.</p>
+                <p>Dán liên kết vào ô nhập liệu ở đầu trang và nhấn nút <strong>Phân tích</strong>, sau đó chọn <strong>Tải Video Không Logo</strong>.</p>
               </div>
             </div>
           </div>
@@ -208,7 +211,7 @@
               <span class="step-num">1</span>
               <div>
                 <h4>Truy Cập Trang Web Douyin</h4>
-                <p>Mở trình duyệt web trên máy tính của bạn và truy cập vào [douyin.com](https://www.douyin.com/).</p>
+                <p>Mở trình duyệt web trên máy tính của bạn và truy cập vào <a href="https://www.douyin.com" target="_blank" rel="noopener">douyin.com</a>.</p>
               </div>
             </div>
             <div class="step-item">
@@ -222,7 +225,7 @@
               <span class="step-num">3</span>
               <div>
                 <h4>Phân Tích và Download</h4>
-                <p>Quay lại website DouyinSaver, dán đường dẫn và bấm **Phân tích**. Nhấn nút **Tải Video** để lưu trực tiếp về thư mục Downloads của bạn.</p>
+                <p>Quay lại website DouyinSaver, dán đường dẫn và bấm <strong>Phân tích</strong>. Nhấn nút <strong>Tải Video</strong> để lưu về máy.</p>
               </div>
             </div>
           </div>
@@ -260,7 +263,7 @@
             <i class="fas fa-chevron-down faq-toggle"></i>
           </div>
           <div class="faq-answer">
-            <p>Trên iOS (iPhone/iPad), bạn nên sử dụng trình duyệt **Safari** để truy cập website này. Khi bấm vào nút tải xuống, Safari sẽ hiển thị hộp thoại xác nhận tải về, video sẽ được lưu trực tiếp vào ứng dụng "Tệp" (Files) của máy.</p>
+            <p>Trên iOS (iPhone/iPad), bạn nên sử dụng trình duyệt <strong>Safari</strong> để truy cập website này. Khi bấm vào nút tải xuống, Safari sẽ hiển thị hộp thoại xác nhận tải về, video sẽ được lưu trực tiếp vào ứng dụng "Tệp" (Files) của máy.</p>
           </div>
         </div>
         <div class="faq-item">

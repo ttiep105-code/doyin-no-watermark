@@ -8,6 +8,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const errorMessage = document.getElementById('error-message');
   const resultContainer = document.getElementById('result-container');
   const downloaderCard = document.querySelector('.downloader-card');
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const navLinks = document.getElementById('nav-links');
   
   // Result DOM Elements
   const videoPreview = document.getElementById('video-preview');
@@ -19,6 +21,30 @@ document.addEventListener('DOMContentLoaded', () => {
   const downloadVideoBtn = document.getElementById('download-video-btn');
   const downloadAudioBtn = document.getElementById('download-audio-btn');
   const resetBtn = document.getElementById('reset-btn');
+
+  // Mobile Menu Toggle
+  if (mobileMenuBtn && navLinks) {
+    mobileMenuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      const icon = mobileMenuBtn.querySelector('i');
+      if (icon) {
+        if (navLinks.classList.contains('active')) {
+          icon.className = 'fas fa-times';
+        } else {
+          icon.className = 'fas fa-bars';
+        }
+      }
+    });
+
+    // Close mobile menu when clicking a link
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        const icon = mobileMenuBtn.querySelector('i');
+        if (icon) icon.className = 'fas fa-bars';
+      });
+    });
+  }
 
   // Input Clear Button visibility
   urlInput.addEventListener('input', () => {
@@ -142,6 +168,9 @@ document.addEventListener('DOMContentLoaded', () => {
       downloaderCard.style.display = 'none';
       resultContainer.style.display = 'block';
 
+      // Scroll smoothly to result on mobile
+      resultContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
     } catch (err) {
       errorMessage.textContent = err.message;
       errorContainer.style.display = 'flex';
@@ -163,7 +192,8 @@ document.addEventListener('DOMContentLoaded', () => {
       // Activate clicked
       btn.classList.add('active');
       const targetId = btn.getAttribute('data-target');
-      document.getElementById(targetId).classList.add('active');
+      const targetContent = document.getElementById(targetId);
+      if (targetContent) targetContent.classList.add('active');
     });
   });
 
