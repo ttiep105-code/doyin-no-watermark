@@ -118,6 +118,11 @@
               <a href="#" id="download-video-btn" class="btn btn-primary" target="_blank">
                 <i class="fas fa-video"></i> Tải Video Không Logo
               </a>
+
+              <!-- Remove / Blur Text Button -->
+              <button type="button" id="open-blur-studio-btn" class="btn btn-magic">
+                <i class="fas fa-wand-magic-sparkles"></i> Xóa / Làm Mờ Chữ Trong Video
+              </button>
               
               <!-- Audio Download Button -->
               <a href="#" id="download-audio-btn" class="btn btn-secondary" target="_blank">
@@ -286,6 +291,170 @@
       <p class="disclaimer">Tuyên bố miễn trừ: Website này không trực thuộc ByteDance hoặc Douyin. Chúng tôi chỉ hỗ trợ tải nội dung công khai nhằm mục đích học tập cá nhân.</p>
     </div>
   </footer>
+
+  <!-- Video Text Remover / Blur Studio Modal -->
+  <div id="blur-studio-modal" class="modal-backdrop" style="display: none;">
+    <div class="modal-content glass-card">
+      <div class="modal-header">
+        <div class="modal-title">
+          <i class="fas fa-wand-magic-sparkles modal-icon"></i>
+          <div>
+            <h3>Bộ Công Cụ Xóa & Làm Mờ Chữ Video</h3>
+            <p class="modal-sub">Dùng chuột hoặc ngón tay kéo chọn vùng chữ trên video để làm mờ hoặc che</p>
+          </div>
+        </div>
+        <button type="button" id="close-studio-btn" class="modal-close-btn" aria-label="Đóng">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <!-- FFmpeg warning if not installed -->
+      <div id="ffmpeg-warning" class="status-alert warning" style="display: none;">
+        <i class="fas fa-exclamation-triangle"></i>
+        <div class="alert-text">
+          <strong>Lưu ý về máy chủ:</strong> <span id="ffmpeg-warning-msg">Chưa tìm thấy FFmpeg trên máy chủ. Hãy cài đặt FFmpeg để sử dụng tính năng render này.</span>
+        </div>
+      </div>
+
+      <div class="studio-body">
+        <!-- Left: Interactive Video Canvas Area -->
+        <div class="studio-canvas-col">
+          <div class="canvas-instructions">
+            <span><i class="fas fa-mouse-pointer"></i> <strong>Kéo chuột trên video</strong> để tạo khung chọn vùng chữ. Có thể kéo di chuyển hoặc chỉnh góc cạnh.</span>
+          </div>
+
+          <div class="interactive-stage" id="interactive-stage">
+            <video id="studio-video" playsinline preload="metadata"></video>
+            <!-- Overlay container for drawing and bounding boxes -->
+            <div id="box-overlay" class="box-overlay"></div>
+          </div>
+
+          <!-- Video playback controls inside studio -->
+          <div class="studio-playback-bar">
+            <button type="button" id="studio-play-btn" class="ctrl-btn" title="Phát/Tạm dừng">
+              <i class="fas fa-play"></i>
+            </button>
+            <input type="range" id="studio-time-slider" min="0" max="100" value="0" step="0.1" class="studio-slider">
+            <span id="studio-time-display" class="time-display">00:00 / 00:00</span>
+          </div>
+        </div>
+
+        <!-- Right: Control Panel & Options -->
+        <div class="studio-controls-col">
+          <!-- Preset buttons -->
+          <div class="control-group">
+            <label class="group-label"><i class="fas fa-crosshairs"></i> Vùng chọn nhanh:</label>
+            <div class="preset-buttons-grid">
+              <button type="button" class="preset-btn" id="preset-bottom-sub">
+                <i class="fas fa-bars"></i> Phụ đề chân video
+              </button>
+              <button type="button" class="preset-btn" id="preset-top-title">
+                <i class="fas fa-heading"></i> Tiêu đề trên cùng
+              </button>
+              <button type="button" class="preset-btn" id="preset-custom-box">
+                <i class="fas fa-plus"></i> Thêm khung tùy chọn
+              </button>
+              <button type="button" class="preset-btn btn-danger-outline" id="preset-clear-all">
+                <i class="fas fa-trash-alt"></i> Xóa tất cả vùng
+              </button>
+            </div>
+          </div>
+
+          <!-- Processing Mode Selection -->
+          <div class="control-group">
+            <label class="group-label"><i class="fas fa-sliders-h"></i> Kiểu làm mờ / xóa chữ:</label>
+            <div class="mode-select-grid">
+              <label class="mode-card active" id="mode-card-blur">
+                <input type="radio" name="blur-mode" value="blur" checked>
+                <div class="mode-info">
+                  <span class="mode-name"><i class="fas fa-water"></i> Làm mờ mịn (Blur)</span>
+                  <small>Làm mờ nhòe chữ tự nhiên, giữ màu sắc khung hình</small>
+                </div>
+              </label>
+              <label class="mode-card" id="mode-card-blackout">
+                <input type="radio" name="blur-mode" value="blackout">
+                <div class="mode-info">
+                  <span class="mode-name"><i class="fas fa-square-full"></i> Thanh che mờ / đen</span>
+                  <small>Che một dải màu tối, hoàn hảo cho phụ đề chân</small>
+                </div>
+              </label>
+              <label class="mode-card" id="mode-card-delogo">
+                <input type="radio" name="blur-mode" value="delogo">
+                <div class="mode-info">
+                  <span class="mode-name"><i class="fas fa-eye-slash"></i> Xóa Delogo nội suy</span>
+                  <small>Nội suy theo pixel xung quanh vùng chữ</small>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Blur Strength slider -->
+          <div class="control-group" id="blur-strength-group">
+            <div class="label-with-val">
+              <label class="group-label"><i class="fas fa-adjust"></i> Cường độ làm mờ:</label>
+              <span id="strength-val-badge" class="badge">18px</span>
+            </div>
+            <input type="range" id="blur-strength-slider" min="6" max="40" value="18" class="custom-range">
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="studio-action-buttons">
+            <button type="button" id="preview-frame-btn" class="btn btn-secondary btn-full">
+              <i class="fas fa-image"></i> Xem Thử 1 Khung Hình Nhanh
+            </button>
+            <button type="button" id="start-process-btn" class="btn btn-primary btn-full btn-glow">
+              <i class="fas fa-bolt"></i> Bắt Đầu Xử Lý Toàn Bộ Video
+            </button>
+          </div>
+
+          <!-- Processing Progress / Spinner -->
+          <div id="processing-indicator" class="processing-card" style="display: none;">
+            <div class="spinner"></div>
+            <div class="proc-text">
+              <h5>Đang xử lý video bằng FFmpeg...</h5>
+              <p>Hệ thống đang làm mờ vùng chữ trong video, vui lòng chờ trong giây lát (khoảng 5 - 15 giây)...</p>
+            </div>
+          </div>
+
+          <!-- Error Alert inside Studio -->
+          <div id="studio-error" class="status-alert error" style="display: none;">
+            <i class="fas fa-times-circle"></i>
+            <span id="studio-error-msg">Đã xảy ra lỗi.</span>
+          </div>
+
+          <!-- Success Result inside Modal -->
+          <div id="studio-result-card" class="studio-result-card" style="display: none;">
+            <div class="result-success-badge">
+              <i class="fas fa-check-circle"></i> Xử lý hoàn tất!
+            </div>
+            <video id="processed-video-preview" controls class="processed-video"></video>
+            <a href="#" id="download-processed-btn" class="btn btn-primary btn-full" download>
+              <i class="fas fa-download"></i> Tải Video Đã Xóa Chữ (.MP4)
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Frame Preview Modal -->
+  <div id="preview-frame-modal" class="modal-backdrop-sub" style="display: none;">
+    <div class="modal-content-sub glass-card">
+      <div class="preview-frame-header">
+        <h4><i class="fas fa-image"></i> Xem Trước Khung Hình Đã Làm Mờ</h4>
+        <button type="button" id="close-frame-preview-btn" class="modal-close-btn">&times;</button>
+      </div>
+      <div class="preview-frame-body">
+        <div id="preview-frame-loading" class="spinner-small" style="display: none;"></div>
+        <img id="preview-frame-img" src="" alt="Frame Preview">
+      </div>
+      <div class="preview-frame-footer">
+        <p>Vùng chữ đã được làm mờ trên khung hình mẫu. Nhấn <strong>"Bắt Đầu Xử Lý Toàn Bộ Video"</strong> để hoàn tất.</p>
+        <button type="button" id="confirm-frame-ok-btn" class="btn btn-primary btn-sm">Tiếp tục xử lý video</button>
+      </div>
+    </div>
+  </div>
 
   <!-- App Logic script -->
   <script src="/app.js"></script>
